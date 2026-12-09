@@ -7,7 +7,7 @@ const riskService = require("../services/riskService");
 const { generateAttendancePDF } = require("../utils/pdfGenerator");
 const { isWithinCampus } = require("../utils/geoUtils");
 const {
-  calculateAttendancePercentage,
+  calculatePercentage,
   getAttendanceStatus
 } = require("../utils/attendanceUtils");
 
@@ -161,7 +161,7 @@ const calculatePercentageController = async (req, res) => {
       status: "Present"
     });
 
-    const percentage = calculateAttendancePercentage(total, present);
+    const percentage = calculatePercentage(total, present);
     const status = getAttendanceStatus(percentage);
     const risk = riskService.predictRisk(percentage);
 
