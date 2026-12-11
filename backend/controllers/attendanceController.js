@@ -184,6 +184,22 @@ const calculatePercentageController = async (req, res) => {
 };
 
 
+// Get all attendance records (Admin)
+const getAllAttendance = async (req, res) => {
+  try {
+    const records = await Attendance.find()
+      .populate("student", "name email")
+      .populate("subject")
+      .sort({ date: -1 });
+
+    res.json(records);
+  } catch (err) {
+    res.status(500).json({
+      message: err.message
+    });
+  }
+};
+
 // ===============================
 // ✅ Download Attendance PDF
 // ===============================
@@ -209,5 +225,6 @@ module.exports = {
   markViaFaceRecognition,
   getStudentAttendance,
   calculatePercentageController,
+  getAllAttendance,
   downloadPDF
 };

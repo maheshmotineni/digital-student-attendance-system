@@ -6,7 +6,8 @@ const {
   markViaQR,
   markViaFaceRecognition,
   getStudentAttendance,
-  calculatePercentageController
+  calculatePercentageController,
+  getAllAttendance
 } = require("../controllers/attendanceController");
 
 const {protect} = require("../middleware/authMiddleware");
@@ -48,6 +49,14 @@ router.get(
   "/percentage/:id",
   protect,
   calculatePercentageController
+);
+
+// Get All Attendance Records (Admin Only)
+router.get(
+  "/all",
+  protect,
+  roleMiddleware("admin"),
+  getAllAttendance
 );
 
 module.exports = router;
