@@ -113,11 +113,16 @@ exports.getAllUsers = async (req, res) => {
   try {
     const users = await User.find()
       .select("-password")
-      .populate("class subjects");
+      .populate("class");
 
     res.json(users);
+
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.log("Get All Users Error:", err);
+
+    res.status(500).json({
+      error: err.message
+    });
   }
 };
 
